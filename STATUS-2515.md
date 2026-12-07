@@ -3,7 +3,7 @@
 ## Live
 | Worker | Version |
 | --- | --- |
-| bot | `7a198ac0-309c-4f9e-beb9-713f1c603a0c` |
+| bot | `2c1e5fd2-d94e-4e2f-b15c-89cab3a80857` |
 | calendar | `b8f7c7b0-3158-43cc-a6f3-d95035d09669` |
 
 ## CJ meeting pilot
@@ -11,10 +11,12 @@
 - Meeting email: owner may supply; extract single address; numbered choice may include trailing text.
 - **Booked** Mon Dec 7 **11:00 AM** Central, Beacon Hills → `cj@goupspring.com`.
 
-## Research-bot lunch reply (Nate / Countryside Village)
-Bad reply said calendar wasn’t usable, then invented 11:30/12:30 and The Oven / La Casa.
-Cause: no ICS context was injected (null), and booking-off only blocked claiming a booking—not inventing openings.
-Fix: always inject `CALENDAR UNAVAILABLE` when ICS/busy can’t be read; stronger booking-off rules; hard block replaces invented clock-time/venue replies before send.
+## Nate thread Equalized access
+- Conversation `CHc0a30441ea13a31203a7d01711054bf1` added to `BOARD_CONVERSATION_SIDS` (with existing `CH6d0a74…`).
+- Read-only Equalized board tools enabled in that thread (`BOARD` → `equalized-board`, `BOARD_TOKEN` present).
+
+## Research-bot lunch reply guard
+No invented clock times/venues when calendar unavailable.
 
 ## Kickoff (CJ)
 `Agent, schedule a one-hour in-person meeting with CJ this week`
