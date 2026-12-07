@@ -3,12 +3,16 @@
 ## Live
 | Worker | Version |
 | --- | --- |
-| bot | `c7998a88-7838-4f6e-9d08-abf1615dedf7` |
+| bot | `ec9d5d76-5ce8-49e5-9f52-90bd36660b48` |
 | calendar | `b8f7c7b0-3158-43cc-a6f3-d95035d09669` |
 
-## Kickoff UX
-Immediate group ack: “On it — I'll coordinate a one-hour in-person meeting with CJ this week. Checking calendars now.”
-Then async free/busy + Beacon Hills + two times (and booking when CJ confirms).
+## Root cause of silence
+`groupSend` required `GROUP_LUNCH_ENABLED` + `GROUP_NEW_CONVERSATION_VERIFIED` + `GROUP_SUPPRESSION_VERIFIED`. All were false, so every group message failed closed.
 
-## Kickoff text
+## Fixed + repaired
+- Send gates fixed for negotiation/meeting.
+- Immediate ack path live.
+- Stuck 8:36 round: ack sent + Beacon Hills / two times sent; round marked `active`.
+
+## Kickoff
 `Agent, schedule a one-hour in-person meeting with CJ this week`
