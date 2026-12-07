@@ -1,37 +1,24 @@
 # Group Agent 2515 takeover status
 
 ## Live
-| Worker | Version |
-| --- | --- |
-| bot | `9401742e-f872-4d2f-a74b-c2ac0391e70d` |
-| calendar | `b8f7c7b0-3158-43cc-a6f3-d95035d09669` |
+| Worker | Version | Role |
+| --- | --- | --- |
+| `industrializing-nebraska-backend` | `3b4152da-e1fe-410f-9e61-99df8f6d2753` | **Group Agent** (SMS + Equalized + Cedar + calendar entrypoints in package) |
+| `group-agent-2515-calendar` | `72edb83b-d2ef-442c-b645-1875610251aa` | Temporary OAuth/calendar **shard** (Google secrets + redirect hostname) |
+
+## Architecture (product direction)
+- **One codebase** (`index.mjs` = bot + calendar modules) deployed as Group Agent.
+- Calendar Worker remains only until `GOOGLE_OAUTH_CLIENT_SECRET` + `OAUTH_SEAL_KEY` are on the main Worker; then retarget `GROUP_CALENDAR` / `CALENDAR_LUNCH` / `GROUP_VENUE` to self and delete the shard.
+- Owner calendar HTTP also served from main Worker at `/owner/calendar/*` once OAuth secrets land there (update Google redirect URIs).
 
 ## CJ meeting pilot
-- Send gates, immediate ack, reclaim, clean times SMS.
-- Meeting email: owner may supply; extract single address; numbered choice may include trailing text.
 - **Booked** Mon Dec 7 **11:00 AM** Central, Beacon Hills → `cj@goupspring.com`.
 
-## Nate thread Equalized access
-- Conversation `CHc0a30441ea13a31203a7d01711054bf1` added to `BOARD_CONVERSATION_SIDS` (with existing `CH6d0a74…`).
-- Read-only Equalized board tools enabled in that thread (`BOARD` → `equalized-board`, `BOARD_TOKEN` present).
-
-## Nate thread Cedar Park (Floor Sequence / Field Log)
-- Wrong path removed: cpcosttracker pay-app audit DB is not Floor Sequence knowledge.
-- Correct path: Field Log MCP gateway  
-  `https://cedar-park-field-log.parametric-research.workers.dev/api/native/mcp`
-- Nate SID in `CEDAR_PARK_CONVERSATION_SIDS`; read-only `cedar_*` tools map to MCP  
-  `list_project_sources`, `resolve_project_entities`, `search_project_knowledge`,  
-  `get_project_context`, `trace_project_dependencies`, `analyze_project`,  
-  `get_project_evidence`, `get_idf_sprint`, `search_field_log`, `get_field_log_item`.
-- **Blocked on secret:** Worker needs `CEDAR_PARK_FIELD_LOG_KEY` (`flk_…` Field Log read key, permission `field-log:read`). Without it, Cedar tools stay off.
-
-## Research-bot lunch reply guard
-No invented clock times/venues when calendar unavailable.
-
-## Kickoff (CJ)
-`Agent, schedule a one-hour in-person meeting with CJ this week`
+## Nate thread
+- Equalized: `BOARD_CONVERSATION_SIDS` includes `CHc0a304…`
+- Cedar Park Floor Sequence: Field Log MCP gateway; tools enabled when `CEDAR_FIELD_LOG_KEY` or `CEDAR_PARK_FIELD_LOG_KEY` is set (Worker already has `CEDAR_FIELD_LOG_KEY`).
 
 ## Still open
-1. Add `CEDAR_PARK_FIELD_LOG_KEY` to `industrializing-nebraska-backend` (Field Log key settings → device label `Grok — Cedar Park`, `field-log:read` only)
+1. Copy `GOOGLE_OAUTH_CLIENT_SECRET` + `OAUTH_SEAL_KEY` onto Group Agent Worker → flip calendar bindings to self → delete calendar shard
 2. Private GitHub package push (403)
-3. Prove clean auto `roundQueue` on a fresh kickoff (no manual repair)
+3. Prove clean auto `roundQueue` on a fresh kickoff
