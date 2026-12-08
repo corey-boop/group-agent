@@ -3,7 +3,7 @@
 ## Live
 | Worker | Version | Role |
 | --- | --- | --- |
-| `industrializing-nebraska-backend` | `090501db-84ad-44bc-b805-9d1dc97a8333` | **Group Agent** (SMS + Equalized + Cedar Field Log R/W + calendar self-bound + xAI web_search) |
+| `industrializing-nebraska-backend` | `4a8b1a61-463d-4004-9dcd-c89bc4066ae8` | **Group Agent** (SMS + Equalized + Cedar Field Log R/W + calendar self-bound + xAI web_search for news & business research) |
 
 Calendar shard `group-agent-2515-calendar` **deleted** 2026-12-08.
 
@@ -19,9 +19,9 @@ Calendar shard `group-agent-2515-calendar` **deleted** 2026-12-08.
 - `CALENDAR_LUNCH` / `GROUP_CALENDAR` / `GROUP_VENUE` self-bound.
 
 ## SMS reply quality / live web
-- Gold Hydrogen / Ramsay 3 “unusable answer” was empty chat-completions output (no live search on `/v1/chat/completions`).
-- Live: web/news/press asks use xAI **Responses API** `POST /v1/responses` with `tools: [{type:"web_search"}]` on `grok-4.7`; SMS-sized answer + source URL. Falls back to paste-URL message only if search fails.
-- Dryrun verified: Ramsay 3 summary + `https://investorhub.goldhydrogen.com.au/announcements/...` (`searched:true`).
+- News/press **and business research** (markets, competitors, incentives, NPV/economics, why/how business) route to xAI **Responses API** `web_search` on `grok-4.7`.
+- Still on the tool loop (not live web): jokes, schedule/calendar, controller escalations, Equalized board asks, Cedar Field Log asks.
+- Dryrun: `kind:business_research` for competitor/incentive research; Gold Hydrogen news still on web_search.
 
 ## Private source archive
 - https://github.com/corey-boop/group-agent-2515-source (private) @ `ee22a73`
