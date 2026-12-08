@@ -3,7 +3,7 @@
 ## Live
 | Worker | Version | Role |
 | --- | --- | --- |
-| `industrializing-nebraska-backend` | `22084319-5352-45fd-82d8-46e163101fcb` | **Group Agent** (SMS + Equalized + Cedar Field Log R/W + calendar self-bound) |
+| `industrializing-nebraska-backend` | `31525891-73bd-4312-9971-1bff2c7a0ad0` | **Group Agent** (SMS + Equalized + Cedar Field Log R/W + calendar self-bound) |
 
 Calendar shard `group-agent-2515-calendar` **deleted** 2026-12-08.
 
@@ -13,9 +13,10 @@ Calendar shard `group-agent-2515-calendar` **deleted** 2026-12-08.
 - Write tools + SMS photo confirm-post on Nate thread (`YES <room> [note]` / `NO`).
 
 ## Calendar
+- Fixed SMS calendar checks: freebusy window reduced 14d→7d (longer windows returned 403 `review_required`).
+- Twilio credentials present; calendar bridge + OAuth grants OK (availability works). Event *booking* via `create_event` still uses separate Google SA/oauth vars (not the Field Log OAuth client).
 - `GOOGLE_OAUTH_CLIENT_SECRET` + `OAUTH_SEAL_KEY` on Group Agent.
 - `CALENDAR_LUNCH` / `GROUP_CALENDAR` / `GROUP_VENUE` self-bound.
-- If the seal key was newly generated, re-connect Google at `/owner/calendar/status`.
 
 ## Private source archive
 - https://github.com/corey-boop/group-agent-2515-source (private) @ `ee22a73`
@@ -25,4 +26,3 @@ Calendar shard `group-agent-2515-calendar` **deleted** 2026-12-08.
 
 ## Still open
 1. Prove clean auto `roundQueue` on a fresh kickoff
-2. Re-connect Google calendar if seal key was rotated
