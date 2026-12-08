@@ -3,7 +3,7 @@
 ## Live
 | Worker | Version | Role |
 | --- | --- | --- |
-| `industrializing-nebraska-backend` | `3bfebf23-afba-4f76-a532-2369601d79c8` | **Group Agent** (SMS + Equalized + Cedar Field Log R/W + calendar self-bound) |
+| `industrializing-nebraska-backend` | `090501db-84ad-44bc-b805-9d1dc97a8333` | **Group Agent** (SMS + Equalized + Cedar Field Log R/W + calendar self-bound + xAI web_search) |
 
 Calendar shard `group-agent-2515-calendar` **deleted** 2026-12-08.
 
@@ -18,10 +18,10 @@ Calendar shard `group-agent-2515-calendar` **deleted** 2026-12-08.
 - `GOOGLE_OAUTH_CLIENT_SECRET` + `OAUTH_SEAL_KEY` on Group Agent.
 - `CALENDAR_LUNCH` / `GROUP_CALENDAR` / `GROUP_VENUE` self-bound.
 
-## SMS reply quality
-- “AI service did not produce a usable answer” on the Gold Hydrogen / Ramsay 3 ask was **not Twilio**: xAI returned empty/preamble output for a live web/news ask (Worker has no web tools).
-- Live fix: web/news/press-release asks short-circuit to an honest “no live web access — paste the URL/facts” reply instead of inventing headlines or the generic unusable-answer SMS.
-- Dryrun verified on the failing prompt (`CH156aae24166b9064cdc4419c271f4b7c`).
+## SMS reply quality / live web
+- Gold Hydrogen / Ramsay 3 “unusable answer” was empty chat-completions output (no live search on `/v1/chat/completions`).
+- Live: web/news/press asks use xAI **Responses API** `POST /v1/responses` with `tools: [{type:"web_search"}]` on `grok-4.7`; SMS-sized answer + source URL. Falls back to paste-URL message only if search fails.
+- Dryrun verified: Ramsay 3 summary + `https://investorhub.goldhydrogen.com.au/announcements/...` (`searched:true`).
 
 ## Private source archive
 - https://github.com/corey-boop/group-agent-2515-source (private) @ `ee22a73`
